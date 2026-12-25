@@ -10,6 +10,10 @@
  */
 void enemyMove(Sprite *enemy);
 
+void enemyFlash(Sprite *enemy);
+
+void enemyFlashUpdate(Sprite *enemy);
+
 extern Sprite JangoArmy[];
 
 #endif

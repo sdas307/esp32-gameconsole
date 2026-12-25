@@ -2,6 +2,7 @@
 #define BULLET_H
 
 #include <stdint.h>
+#include "enemy.h"
 
 typedef struct Bullet
 {
@@ -22,5 +23,7 @@ void spawnBullet(void);
 void drawBullet(Bullet *bullet);
 
 void moveBullet(Bullet *bullet);
+
+bool collideBullet(Bullet *bullet, Sprite *enemy);
 
 #endif
