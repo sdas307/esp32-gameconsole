@@ -16,7 +16,7 @@ Spaceship spaceship =
         .x = (SCREEN_WIDTH - BITMAP_SPACESHIP_WIDTH) / 2,
         .y = (SCREEN_HEIGHT - BITMAP_SPACESHIP_HEIGHT) - 1
     },
-    .speed = 2
+    .speed = 4
 };
 
 // Sprite Spaceship =
