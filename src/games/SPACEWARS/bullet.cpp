@@ -25,3 +25,23 @@ void moveBullet(Bullet *bullet)
     if (bullet->y <= 0)
         bullet->active = false;
 }
+
+bool collideBullet(Bullet *bullet, Sprite *enemy)
+{
+    if(!bullet->active)
+        return false;
+
+    
+    bool collision =    bullet->x < enemy->x + enemy->width &&
+                        bullet->x + 1 > enemy->x &&
+                        bullet->y < enemy->y + enemy->height &&
+                        bullet->y + 2 > enemy->y;
+    
+    if(collision)
+    {
+        bullet->active = false;
+        return true;
+    }
+
+    return false;
+}

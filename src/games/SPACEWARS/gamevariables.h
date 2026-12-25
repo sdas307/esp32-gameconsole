@@ -6,6 +6,8 @@
 #define SPACESHIP_WIDTH 13
 #define SPACESHIP_HEIGHT 14
 
+extern uint16_t spaceWarsScore;
+
 /** Represents a Sprite. */
 typedef struct Sprite
 {
@@ -17,6 +19,15 @@ typedef struct Sprite
 
     /** Index of the sprite to draw. */
     uint8_t spriteIndex;
+
+    /** Sprite Active? */
+    bool active;
+
+    /** Is sprite flashing? */
+    bool flashing;
+
+    /** Flash Start Time */
+    unsigned long flashStartTime;
 
     /** To be used to update sprite based on time passed. */
     unsigned long lastFrameTime;

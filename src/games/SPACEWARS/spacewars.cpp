@@ -20,31 +20,52 @@ void SpaceWarsUpdate(void)
     switch (spaceWarsGameState)
     {
     case SPACEWARS_PLAY:
+
         drawScreenBoundary();
 
-        drawSprite(&spaceship.sprite);
+        // 1. Update spaceship
         spaceshipMove(&spaceship);
 
-        // drawSprite(&Jango);
-        // enemyMove(&Jango);
-
-        // drawSprite(&Jango1);
-        // enemyMove(&Jango1);
-
-        for (int i=0; i<4; i++)
+        // 2. Update enemies
+        for (int i = 0; i < 4; i++)
         {
+            enemyFlashUpdate(&JangoArmy[i]);
+
             drawSprite(&JangoArmy[i]);
             enemyMove(&JangoArmy[i]);
         }
 
+        // 3. Update bullet
         if (!bullet.active)
             spawnBullet();
-        
+
+        if (bullet.active)
+            moveBullet(&bullet);
+
+        // 4. Detect collisions
         if (bullet.active)
         {
-            drawBullet(&bullet);
-            moveBullet(&bullet);
+            for (int i = 0; i < 4; i++)
+            {
+                if (collideBullet(&bullet, &JangoArmy[i]))
+                {
+                    enemyFlash(&JangoArmy[i]);
+                    spaceWarsScore += 10;
+                    break;
+                }
+            }
         }
+
+        // 5. Render everything
+        drawSprite(&spaceship.sprite);
+
+        for (int i = 0; i < 4; i++)
+        {
+            drawSprite(&JangoArmy[i]);
+        }
+
+        if (bullet.active)
+            drawBullet(&bullet);
 
         break;
 
@@ -55,5 +76,6 @@ void SpaceWarsUpdate(void)
         break;
     }
 
-    delay(16); // Roughly 60fps
+    // Roughly 60fps
+    delay(16);
 }
