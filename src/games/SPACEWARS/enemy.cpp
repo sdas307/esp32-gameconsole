@@ -137,6 +137,7 @@ void enemyFlash(Sprite *enemy)
 
 void enemyFlashUpdate(Sprite *enemy)
 {
+    // After flashing for set duration, set flashing to false
     if (enemy->flashing && millis() - enemy->flashStartTime >= 1000)
     {
         enemy->flashing = false;

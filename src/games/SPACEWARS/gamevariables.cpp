@@ -28,6 +28,8 @@ bool isSpriteVisible()
 
 void drawSprite(const Sprite *sprite)
 {
+    // If sprite is flasing -> flashSprite() handles
+    // If sprite is not visible, simply return
     if (sprite->flashing && !isSpriteVisible())
         return;
 
@@ -58,11 +60,5 @@ void spriteUpdate(Sprite *sprite, uint16_t duration)
 
         if (sprite->spriteIndex >= sprite->spriteCount)
             sprite->spriteIndex = 0;
-
     }
-}
-
-bool spaceWarsCheckCollision(void)
-{
-    return false;
 }

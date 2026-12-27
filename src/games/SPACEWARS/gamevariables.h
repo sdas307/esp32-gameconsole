@@ -93,6 +93,4 @@ void drawSprite(const Sprite *sprite);
  */
 void spriteUpdate(Sprite *sprite, uint16_t duration);
 
-bool checkCollision(void);
-
 #endif

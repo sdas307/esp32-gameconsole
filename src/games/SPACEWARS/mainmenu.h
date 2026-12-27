@@ -7,6 +7,7 @@
 extern int16_t spaceWarsAlt;
 extern unsigned long spaceWarsLastDebounceTime;
 
+// Prepare and draw main menu
 void spaceWarsMainMenu(void);
 
 #endif
